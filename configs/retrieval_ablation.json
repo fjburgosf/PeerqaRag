@@ -1,0 +1,159 @@
+{
+  "budget_words": 1500,
+  "rerank_top": 20,
+  "corpus_top": 200,
+  "chunkers": {
+    "chars512": {
+      "type": "chars",
+      "size": 512,
+      "overlap": 150
+    },
+    "sent90": {
+      "type": "sentences",
+      "max_words": 90
+    },
+    "sent400": {
+      "type": "sentences",
+      "max_words": 400
+    }
+  },
+  "embedders": {
+    "mpnet": {
+      "name": "sentence-transformers/all-mpnet-base-v2",
+      "max_seq_length": 384
+    },
+    "bgem3": {
+      "name": "BAAI/bge-m3",
+      "max_seq_length": 1024
+    }
+  },
+  "cross_encoder": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+  "configs": {
+    "C0": {
+      "chunker": "chars512",
+      "embedder": "mpnet",
+      "w_dense": 0.7,
+      "w_bm25": 0.3,
+      "rerank": false,
+      "neighbors": 0,
+      "family": "ladder"
+    },
+    "C1": {
+      "chunker": "sent90",
+      "embedder": "mpnet",
+      "w_dense": 0.7,
+      "w_bm25": 0.3,
+      "rerank": false,
+      "neighbors": 0,
+      "family": "ladder"
+    },
+    "C2": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 0.7,
+      "w_bm25": 0.3,
+      "rerank": false,
+      "neighbors": 0,
+      "family": "ladder"
+    },
+    "C3": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 0.6,
+      "w_bm25": 0.4,
+      "rerank": false,
+      "neighbors": 0,
+      "family": "ladder"
+    },
+    "C4": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 0.6,
+      "w_bm25": 0.4,
+      "rerank": true,
+      "neighbors": 0,
+      "family": "ladder"
+    },
+    "C5": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 0.6,
+      "w_bm25": 0.4,
+      "rerank": true,
+      "neighbors": 1,
+      "family": "ladder"
+    },
+    "C5-chunking": {
+      "chunker": "chars512",
+      "embedder": "bgem3",
+      "w_dense": 0.6,
+      "w_bm25": 0.4,
+      "rerank": true,
+      "neighbors": 1,
+      "family": "loo"
+    },
+    "C5-embedding": {
+      "chunker": "sent90",
+      "embedder": "mpnet",
+      "w_dense": 0.6,
+      "w_bm25": 0.4,
+      "rerank": true,
+      "neighbors": 1,
+      "family": "loo"
+    },
+    "C5-weights": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 0.7,
+      "w_bm25": 0.3,
+      "rerank": true,
+      "neighbors": 1,
+      "family": "loo"
+    },
+    "C5-rerank": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 0.6,
+      "w_bm25": 0.4,
+      "rerank": false,
+      "neighbors": 1,
+      "family": "loo"
+    },
+    "C5-neighbors": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 0.6,
+      "w_bm25": 0.4,
+      "rerank": true,
+      "neighbors": 0,
+      "family": "loo"
+    },
+    "C5-large": {
+      "chunker": "sent400",
+      "embedder": "bgem3",
+      "w_dense": 0.6,
+      "w_bm25": 0.4,
+      "rerank": true,
+      "neighbors": 0,
+      "family": "exploratory"
+    },
+    "BM25only": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 0.0,
+      "w_bm25": 1.0,
+      "rerank": false,
+      "neighbors": 0,
+      "family": "reference"
+    },
+    "DenseOnly": {
+      "chunker": "sent90",
+      "embedder": "bgem3",
+      "w_dense": 1.0,
+      "w_bm25": 0.0,
+      "rerank": false,
+      "neighbors": 0,
+      "family": "reference"
+    }
+  }
+}

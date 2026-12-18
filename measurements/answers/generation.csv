@@ -1,0 +1,17 @@
+model,config,subset,questions,papers,abstain,exact,rouge_n,rougeL
+G2,C0,answerable,136,70,31,17,87,0.1728695312002518
+G2,C0,unanswerable,46,36,24,14,0,
+G2,C4,answerable,136,70,31,14,87,0.16781992171932814
+G2,C4,unanswerable,46,36,22,11,0,
+G4,C0,answerable,136,70,30,30,87,0.14464133501009957
+G4,C0,unanswerable,46,36,17,17,0,
+G4,C4,answerable,136,70,23,23,87,0.1474358617649992
+G4,C4,unanswerable,46,36,17,17,0,
+G1,C0,answerable,136,70,19,13,87,0.13539785365245374
+G1,C0,unanswerable,46,36,13,9,0,
+G1,C4,answerable,136,70,21,17,87,0.1348923527612883
+G1,C4,unanswerable,46,36,8,8,0,
+G3,C0,answerable,136,70,27,27,87,0.14387062828793645
+G3,C0,unanswerable,46,36,17,17,0,
+G3,C4,answerable,136,70,25,25,87,0.13844641831489496
+G3,C4,unanswerable,46,36,19,19,0,

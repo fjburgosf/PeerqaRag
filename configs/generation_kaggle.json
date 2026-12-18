@@ -1,0 +1,43 @@
+{
+  "backend": "ollama",
+  "api_base": "http://127.0.0.1:11434",
+  "contexts_dir": "data/processed/contexts_v1",
+  "retrieval_configs": [
+    "C0",
+    "C4"
+  ],
+  "temperature": 0.0,
+  "seed": 20261215,
+  "num_ctx": 8192,
+  "max_tokens": 4096,
+  "max_retries": 3,
+  "workers": 4,
+  "abstention_sentence": "The provided excerpts do not contain enough information to answer this question.",
+  "system_prompt": "You answer questions about a scientific paper using only the excerpts from that paper that are provided to you. Do not use outside knowledge.",
+  "user_template": "Question: {question}\n\nExcerpts from the paper:\n{passages}\n\nInstructions:\n- Answer the question using only the excerpts above.\n- If the excerpts do not contain the information needed, reply exactly: \"{abstention_sentence}\"\n- Answer in English, in no more than 150 words, without referring to excerpt numbers.\n\nAnswer:",
+  "models": {
+    "G1": {
+      "tag": "G1",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "reasoning_model": false
+    },
+    "G2": {
+      "tag": "G2",
+      "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "think": false,
+      "reasoning_model": false
+    },
+    "G3": {
+      "tag": "G3",
+      "digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+      "think": false,
+      "reasoning_model": false
+    },
+    "G4": {
+      "tag": "G4",
+      "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "think": "low",
+      "reasoning_model": true
+    }
+  }
+}

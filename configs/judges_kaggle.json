@@ -1,0 +1,28 @@
+{
+  "api_base": "http://127.0.0.1:11434/v1",
+  "generation_dir": "results/primary/generation_v1",
+  "contexts_dir": "data/processed/contexts_v1",
+  "temperature": 0.0,
+  "seed": 20261215,
+  "max_tokens": 2048,
+  "workers": 4,
+  "answer_relevancy_strictness": 1,
+  "embeddings": "sentence-transformers/all-mpnet-base-v2",
+  "subset": {
+    "qids_per_config": 50,
+    "salt": "rcta-2026-12"
+  },
+  "repeat_n": 100,
+  "judges": {
+    "mistral-small3.2-24b": {
+      "tag": "mistral-small3.2:24b-instruct-2506-q4_K_M",
+      "role": "primary",
+      "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b"
+    },
+    "phi4-14b": {
+      "tag": "phi4:14b-q4_K_M",
+      "role": "secondary",
+      "digest": "ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba"
+    }
+  }
+}
